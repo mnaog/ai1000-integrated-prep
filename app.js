@@ -41,12 +41,19 @@
   function markMcq(i) {
     var j = st.mcq[i];
     var bs = document.querySelectorAll('[data-act="mcq"][data-i="' + i + '"]');
+    var okChosen = false;
     for (var k = 0; k < bs.length; k++) {
       var jj = +bs[k].getAttribute("data-j");
       bs[k].disabled = true;
       if (bs[k].getAttribute("data-ok") === "1") bs[k].classList.add("correct");
       else if (jj === j) bs[k].classList.add("wrong");
       bs[k].setAttribute("aria-pressed", String(jj === j));
+      if (jj === j) okChosen = bs[k].getAttribute("data-ok") === "1";
+    }
+    var v = $("verdict-" + i);
+    if (v) {
+      v.textContent = okChosen ? "あなたの答え：○ 正解" : "あなたの答え：× 不正解（正解は緑の枠）";
+      v.className = "verdict " + (okChosen ? "ok" : "ng");
     }
     show($("mcqfb-" + i));
     show($("updwrap-" + i));

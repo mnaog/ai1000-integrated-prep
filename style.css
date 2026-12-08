@@ -85,6 +85,12 @@ code { font-size: .92em; }
 .opt.correct { background: var(--ok-bg); border-color: var(--ok); }
 .opt.wrong { background: var(--ng-bg); border-color: var(--ng); }
 .opt:disabled { cursor: default; opacity: 1; }
+.opt, .btn, a.cta { -webkit-tap-highlight-color: transparent; }
+.opt:focus { outline: none; }
+.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.verdict { font-weight: 700; margin: 0 0 8px; }
+.verdict.ok { color: var(--ok); }
+.verdict.ng { color: var(--ng); }
 .fb { display: none; margin: 8px 0 0; font-size: 15px; }
 .fb.show { display: block; }
 .fb .why { color: var(--muted); }

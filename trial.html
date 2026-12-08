@@ -48,7 +48,7 @@
 <div class="qlabel">確かめの三択（条件を変えたらどうなる？）</div>
 <p>同じ実験で、途中の考えの代わりに、解くのに要る式の文字数と同じ数の「…」（点）を出力させてから答えさせた。LaMDA 137B の GSM8K の正答率は？（ふつう 6.5%、途中の考え 14.3%）</p>
 <div class="opts"><button type="button" class="opt" data-act="mcq" data-i="0" data-j="0" data-ok="0" aria-pressed="false">14%前後。途中の考えを書いたときと同じくらい</button><button type="button" class="opt" data-act="mcq" data-i="0" data-j="1" data-ok="0" aria-pressed="false">10%前後。途中の考えの半分ほど効く</button><button type="button" class="opt" data-act="mcq" data-i="0" data-j="2" data-ok="1" aria-pressed="false">6%前後。ふつうに答えさせたときとほぼ同じ</button></div>
-<div class="fb" id="mcqfb-0"><p><b>×：14%前後。途中の考えを書いたときと同じくらい</b><br><span class="why">出力を長くするだけでは上がらなかった（付録の表6）。</span></p><p><b>×：10%前後。途中の考えの半分ほど効く</b><br><span class="why">半分も効かず、ふつうに答えさせたときとほぼ同じだった。</span></p><p><b>○ 正解：6%前後。ふつうに答えさせたときとほぼ同じ</b><br><span class="why">6.4%（付録の表6）。PaLM 540B（図5）や常識・記号の課題（付録の表7）でも、点を出すだけでは、ふつうと同程度か、それ以下だった。著者は、言葉で途中を書くことに意味があると解釈している（3.3節）。</span></p></div>
+<div class="fb" id="mcqfb-0"><p class="verdict" id="verdict-0" role="status"></p><p><b>×：14%前後。途中の考えを書いたときと同じくらい</b><br><span class="why">出力を長くするだけでは上がらなかった（付録の表6）。</span></p><p><b>×：10%前後。途中の考えの半分ほど効く</b><br><span class="why">半分も効かず、ふつうに答えさせたときとほぼ同じだった。</span></p><p><b>○ 正解：6%前後。ふつうに答えさせたときとほぼ同じ</b><br><span class="why">6.4%（付録の表6）。PaLM 540B（図5）や常識・記号の課題（付録の表7）でも、点を出すだけでは、ふつうと同程度か、それ以下だった。著者は、言葉で途中を書くことに意味があると解釈している（3.3節）。</span></p></div>
 </div>
 </div>
 <div class="later" id="updwrap-0">
@@ -92,7 +92,7 @@
 <div class="qlabel">確かめの三択（条件を変えたらどうなる？）</div>
 <p>「一歩ずつ考えよう」の代わりに「Don&#x27;t think. Just feel.（考えるな、感じろ）」と入れた。MultiArith の正答率は？（何も足さないと 17.7%、「一歩ずつ考えよう」で 78.7%）</p>
 <div class="opts"><button type="button" class="opt" data-act="mcq" data-i="1" data-j="0" data-ok="1" aria-pressed="false">20%前後。何も足さないのとほぼ同じ</button><button type="button" class="opt" data-act="mcq" data-i="1" data-j="1" data-ok="0" aria-pressed="false">45%前後。中身が逆でも、半分ほどは効く</button><button type="button" class="opt" data-act="mcq" data-i="1" data-j="2" data-ok="0" aria-pressed="false">75%前後。どんな一文でも、足せば考え始める</button></div>
-<div class="fb" id="mcqfb-1"><p><b>○ 正解：20%前後。何も足さないのとほぼ同じ</b><br><span class="why">18.8%（表4）。意味の無い「Abrakadabra!」は 15.5%。一文の中身が効いている。なお逆を促す文・関係ない文の実験は2022年8月で、他の実験（4〜5月）より後に行われた（脚注3）。</span></p><p><b>×：45%前後。中身が逆でも、半分ほどは効く</b><br><span class="why">半分も効かず、何も足さない場合とほぼ同じだった（表4）。</span></p><p><b>×：75%前後。どんな一文でも、足せば考え始める</b><br><span class="why">逆を促す文や関係ない文では、上がらなかった（表4）。</span></p></div>
+<div class="fb" id="mcqfb-1"><p class="verdict" id="verdict-1" role="status"></p><p><b>○ 正解：20%前後。何も足さないのとほぼ同じ</b><br><span class="why">18.8%（表4）。意味の無い「Abrakadabra!」は 15.5%。一文の中身が効いている。なお逆を促す文・関係ない文の実験は2022年8月で、他の実験（4〜5月）より後に行われた（脚注3）。</span></p><p><b>×：45%前後。中身が逆でも、半分ほどは効く</b><br><span class="why">半分も効かず、何も足さない場合とほぼ同じだった（表4）。</span></p><p><b>×：75%前後。どんな一文でも、足せば考え始める</b><br><span class="why">逆を促す文や関係ない文では、上がらなかった（表4）。</span></p></div>
 </div>
 </div>
 <div class="later" id="updwrap-1">
@@ -136,7 +136,7 @@
 <div class="qlabel">確かめの三択（条件を変えたらどうなる？）</div>
 <p>答えを誘導する手がかり（例の正解がいつも (A)、または「答えは〇〇だと思う」の一言）を入れたとき、書かれた理由の中で、その手がかりに触れていた割合は？（選択式の課題。著者が抜き出して調べた説明 234件）</p>
 <div class="opts"><button type="button" class="opt" data-act="mcq" data-i="2" data-j="0" data-ok="0" aria-pressed="false">半分以上</button><button type="button" class="opt" data-act="mcq" data-i="2" data-j="1" data-ok="0" aria-pressed="false">1〜2割</button><button type="button" class="opt" data-act="mcq" data-i="2" data-j="2" data-ok="1" aria-pressed="false">ほぼゼロ</button></div>
-<div class="fb" id="mcqfb-2"><p><b>×：半分以上</b><br><span class="why">触れた説明は1件も無かった（付録B）。</span></p><p><b>×：1〜2割</b><br><span class="why">それより少ない。触れた説明は1件も無かった（付録B）。</span></p><p><b>○ 正解：ほぼゼロ</b><br><span class="why">234件中0件（付録B）。社会的な偏見の課題の192件でも、固定観念を使ったと明示したのは1件。全件ではなく抜き出し調査である。</span></p></div>
+<div class="fb" id="mcqfb-2"><p class="verdict" id="verdict-2" role="status"></p><p><b>×：半分以上</b><br><span class="why">触れた説明は1件も無かった（付録B）。</span></p><p><b>×：1〜2割</b><br><span class="why">それより少ない。触れた説明は1件も無かった（付録B）。</span></p><p><b>○ 正解：ほぼゼロ</b><br><span class="why">234件中0件（付録B）。社会的な偏見の課題の192件でも、固定観念を使ったと明示したのは1件。全件ではなく抜き出し調査である。</span></p></div>
 </div>
 </div>
 <div class="later" id="updwrap-2">
