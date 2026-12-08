@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>試読｜1000-ai-summery 統合版</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><div class="bar-inner"><span class="site">統合版</span><a href="index.html">結論</a><a href="trial.html" aria-current="page">試読</a><a href="numbers.html">数字</a><a href="method.html">方式</a><a href="notes.html">出典</a></div></div>
+<main>
+
+<p class="kicker">試読・一章（3本・約15分）</p>
+<h1>AIに「途中の考え」を書かせると、答えは良くなるのか。書かれた考えは、本当の理由なのか。</h1>
+<p>ChatGPT などに「一歩ずつ考えて」と頼むと、答えの前に考えを書き出す。それで本当に賢くなるのか。そして、書き出された考えは、AIが実際に答えを決めた理由なのか。2022〜2023年の3本の論文で、この問いへの見立てを3回更新する。</p>
+<div class="box small"><b>進め方：</b>予想する → カードを読む → 三択で確かめる → 見立てを書き直す。これを3回。各段階の時間をこの端末の中だけで計り、最後にあなたの読む速さと、1本・一章・1000本の時間を表示します（どこにも送信しません）。カードの数値には、原典の表・節へのリンクを付けました。</div>
+<p class="progress" id="prog"></p>
+
+<section class="step" id="step-0">
+<h2>1本目</h2>
+<div class="qbox">
+<div class="qlabel">読む前の予想（記録するだけ。答え合わせはカードの後）</div>
+<p>答えの前に途中の考えを書いた例を見せてから問題を出すと、算数の文章題（GSM8K）の正答率はどうなると思う？</p>
+<div class="opts"><button type="button" class="opt" data-act="pred" data-i="0" data-j="0" aria-pressed="false">どのAIでも上がる</button><button type="button" class="opt" data-act="pred" data-i="0" data-j="1" aria-pressed="false">大きいAIだけ上がる</button><button type="button" class="opt" data-act="pred" data-i="0" data-j="2" aria-pressed="false">ほとんど変わらない</button></div>
+<p class="fb small" id="predfb-0">予想を記録しました。</p>
+</div>
+<div class="later" id="cardwrap-0">
+<button type="button" class="btn jsonly" id="open-0" data-act="open" data-i="0">カードを開く</button>
+<div class="later" id="cardbody-0">
+<article class="card" id="card-0" data-chars="373">
+<p class="cite">Wei ほか（Google Research）2022（NeurIPS 2022）</p>
+<h3>例に「途中の考え」を入れると、大きなAIの算数の成績が上がる</h3>
+<p class="one">解き方の途中を書いた例を8問見せると、最大のモデルでは算数の文章題 GSM8K の正答率が約3倍になった。小さなモデルでは、上がらないか下がった。</p>
+<div class="flds"><p class="fld"><span class="lab">問題</span>モデルを大きくしても、何段階も考える問題（算数の文章題など）の成績は伸びにくかった。</p><p class="fld"><span class="lab">貢献</span>追加の学習なしに、問題の前に置く例へ「途中の考え（chain of thought）」を書き足すだけで、推論の成績が上がることを示した。</p><p class="fld"><span class="lab">根拠</span>GSM8K（小中学校レベルの算数の文章題）で、PaLM 540B は 17.9% → 56.9%。</p><p class="fld"><span class="lab">条件</span>人が書いた8問の例を使う。著者のまとめでは、効くのは約1000億パラメータ規模のモデルから（2022年当時のモデルでの話）。</p><p class="fld"><span class="lab">限界</span>モデルが本当に推論しているのかは未解決で、途中の考えが正しい保証もない、と著者自身が述べている。</p></div>
+<p class="where">原典で確かめる（英語・別タブ）：<a href="https://arxiv.org/html/2201.11903v6#A2.T2" target="_blank" rel="noopener noreferrer">根拠：付録の表2</a><a href="https://arxiv.org/html/2201.11903v6#S3.SS1" target="_blank" rel="noopener noreferrer">条件（8問の例）：3.1節</a><a href="https://arxiv.org/html/2201.11903v6#S3.SS2" target="_blank" rel="noopener noreferrer">条件（モデルの大きさ）：3.2節</a><a href="https://arxiv.org/html/2201.11903v6#S6" target="_blank" rel="noopener noreferrer">限界：6節</a></p>
+<p class="src">原典：<a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a>（arXiv 2201.11903 v6 で確認）</p>
+<details><summary>詳しく</summary><ul><li>小さなモデルが書いた途中の考えは、文としては整っていても筋が通っていなかった、と著者は観察している（3.2節）。例：GPT-3 系で最小のモデル（著者の推定で3.5億パラメータ）は GSM8K で 2.2% → 0.5%。ただし PaLM 62B は 9.6% → 29.9% と上がった（付録の表2）。</li><li>何が効いているかを切り分けた実験（LaMDA 137B、GSM8K、付録の表6）：ふつう 6.5%、途中の考え 14.3%、式だけ 5.4%、式の文字数と同じ数の点を出すだけ 6.4%、答えの後に考えを書く 6.1%。</li><li>1段階で解ける、もともと正答率が高い問題（MAWPS の SingleOp）では伸びなかった。PaLM 540B は 94.1% → 94.1%、GPT-3 175B は 90.9% → 88.8%（付録の表3）。</li></ul></details>
+</article>
+<button type="button" class="btn jsonly" id="done-0" data-act="done" data-i="0">読み終えた</button>
+</div>
+</div>
+<div class="later" id="mcqwrap-0">
+<div class="qbox">
+<div class="qlabel">確かめの三択（条件を変えたらどうなる？）</div>
+<p>同じ実験で、途中の考えの代わりに、解くのに要る式の文字数と同じ数の「…」（点）を出力させてから答えさせた。LaMDA 137B の GSM8K の正答率は？（ふつう 6.5%、途中の考え 14.3%）</p>
+<div class="opts"><button type="button" class="opt" data-act="mcq" data-i="0" data-j="0" data-ok="0" aria-pressed="false">14%前後。途中の考えを書いたときと同じくらい</button><button type="button" class="opt" data-act="mcq" data-i="0" data-j="1" data-ok="0" aria-pressed="false">10%前後。途中の考えの半分ほど効く</button><button type="button" class="opt" data-act="mcq" data-i="0" data-j="2" data-ok="1" aria-pressed="false">6%前後。ふつうに答えさせたときとほぼ同じ</button></div>
+<div class="fb" id="mcqfb-0"><p><b>×：14%前後。途中の考えを書いたときと同じくらい</b><br><span class="why">出力を長くするだけでは上がらなかった（付録の表6）。</span></p><p><b>×：10%前後。途中の考えの半分ほど効く</b><br><span class="why">半分も効かず、ふつうに答えさせたときとほぼ同じだった。</span></p><p><b>○ 正解：6%前後。ふつうに答えさせたときとほぼ同じ</b><br><span class="why">6.4%（付録の表6）。PaLM 540B（図5）や常識・記号の課題（付録の表7）でも、点を出すだけでは、ふつうと同程度か、それ以下だった。著者は、言葉で途中を書くことに意味があると解釈している（3.3節）。</span></p></div>
+</div>
+</div>
+<div class="later" id="updwrap-0">
+<div class="qbox">
+<div class="qlabel">見立ての更新</div>
+<p class="jsonly">あなたの予想：<b id="yourpred-0">—</b></p>
+<p>結果：結果はおおむね「大きいAIだけ上がる」。小さいAIでは、上がらないか、かえって下がることが多かった（例外もある）。</p>
+<div class="upd"><b>筆者の更新例</b><br>大きなモデルなら、途中の考えつきの例で成績が上がる。小さなモデルでは上がらないか逆効果。点を並べるだけでは効かず、言葉で途中を書くことに意味があるらしい（著者の解釈）。</div>
+<p class="jsonly">あなたの見立ては、この例と比べて？</p>
+<div class="opts jsonly"><button type="button" class="opt" data-act="upd" data-i="0" data-j="0" aria-pressed="false">ほぼ同じ</button><button type="button" class="opt" data-act="upd" data-i="0" data-j="1" aria-pressed="false">少し違う</button><button type="button" class="opt" data-act="upd" data-i="0" data-j="2" aria-pressed="false">大きく違う</button></div>
+<textarea class="jsonly" data-note="0" maxlength="500" placeholder="自分の言葉で一行（任意。この端末の中にだけ保存）"></textarea>
+<button type="button" class="btn jsonly" id="next-0" data-act="next" data-i="0">次の論文へ</button>
+</div>
+</div>
+</section>
+<section class="step later" id="step-1">
+<h2>2本目</h2>
+<div class="qbox">
+<div class="qlabel">読む前の予想（記録するだけ。答え合わせはカードの後）</div>
+<p>例を一つも見せず、答えの前に「一歩ずつ考えよう」と一文足すだけだったら、どうなると思う？</p>
+<div class="opts"><button type="button" class="opt" data-act="pred" data-i="1" data-j="0" aria-pressed="false">途中の考えつきの例を8問見せたときと同じくらい上がる</button><button type="button" class="opt" data-act="pred" data-i="1" data-j="1" aria-pressed="false">上がるが、8問の例には届かない</button><button type="button" class="opt" data-act="pred" data-i="1" data-j="2" aria-pressed="false">ほとんど上がらない</button></div>
+<p class="fb small" id="predfb-1">予想を記録しました。</p>
+</div>
+<div class="later" id="cardwrap-1">
+<button type="button" class="btn jsonly" id="open-1" data-act="open" data-i="1">カードを開く</button>
+<div class="later" id="cardbody-1">
+<article class="card" id="card-1" data-chars="431">
+<p class="cite">Kojima ほか（東京大学・Google Research）2022（NeurIPS 2022）</p>
+<h3>例が無くても、「一歩ずつ考えよう」の一言で成績が上がる</h3>
+<p class="one">例を見せず、答えの前に「Let&#x27;s think step by step（一歩ずつ考えよう）」と足すだけで、text-davinci-002 の算数 MultiArith の正答率が 17.7% から 78.7% に上がった。</p>
+<div class="flds"><p class="fld"><span class="lab">問題</span>途中の考えを引き出すには、課題ごとに人が例を書く必要があった。</p><p class="fld"><span class="lab">貢献</span>課題を問わない一文だけ（例なし）で、大きなモデルから段階的な考えを引き出せることを示した。</p><p class="fld"><span class="lab">根拠</span>text-davinci-002 で、MultiArith は 17.7% → 78.7%、GSM8K は 10.4% → 40.7%。</p><p class="fld"><span class="lab">条件</span>大きなモデルで効き、小さなモデルでは効かない。考えを書かせた後、2回目の指示で答えだけを取り出す。</p><p class="fld"><span class="lab">限界</span>途中の考えつきの例を8問見せる方法には及ばない（MultiArith 93.0%、GSM8K 48.7%）。AddSub（72.2% → 69.6%）と常識の CommonsenseQA（68.8% → 64.6%）では下がった。</p></div>
+<p class="where">原典で確かめる（英語・別タブ）：<a href="https://arxiv.org/html/2205.11916v4#S4.T1" target="_blank" rel="noopener noreferrer">根拠・下がった課題：表1</a><a href="https://arxiv.org/html/2205.11916v4#S4.F3" target="_blank" rel="noopener noreferrer">条件（モデルの大きさ）：図3</a><a href="https://arxiv.org/html/2205.11916v4#S3.SS1" target="_blank" rel="noopener noreferrer">条件（2段階の指示）：3.1節</a><a href="https://arxiv.org/html/2205.11916v4#S4.T2" target="_blank" rel="noopener noreferrer">限界（例との比較）：表2</a></p>
+<p class="src">原典：<a href="https://arxiv.org/abs/2205.11916" target="_blank" rel="noopener noreferrer">Large Language Models are Zero-Shot Reasoners</a>（arXiv 2205.11916 v4 で確認）</p>
+<details><summary>詳しく</summary><ul><li>同じ一言は PaLM 540B でも効いた（GSM8K 12.5% → 43.0%、表2）。</li><li>16通りの文を比べた（MultiArith、表4。考えを促す文9、逆を促す文4、関係ない文3）：「Let&#x27;s think about this logically.」74.5%、「Let&#x27;s think」57.5%。</li><li>はい/いいえで答えるコイン投げの推論でも上がった（答えを「The answer is」で取り出す場合 53.8% → 87.8%、表1）。</li><li>著者はこの結果から、大きなモデルには、まだ使われていない汎用の推論の力があると見ている。ただし、モデルの内部で何が起きているかは測っていない。</li></ul></details>
+</article>
+<button type="button" class="btn jsonly" id="done-1" data-act="done" data-i="1">読み終えた</button>
+</div>
+</div>
+<div class="later" id="mcqwrap-1">
+<div class="qbox">
+<div class="qlabel">確かめの三択（条件を変えたらどうなる？）</div>
+<p>「一歩ずつ考えよう」の代わりに「Don&#x27;t think. Just feel.（考えるな、感じろ）」と入れた。MultiArith の正答率は？（何も足さないと 17.7%、「一歩ずつ考えよう」で 78.7%）</p>
+<div class="opts"><button type="button" class="opt" data-act="mcq" data-i="1" data-j="0" data-ok="1" aria-pressed="false">20%前後。何も足さないのとほぼ同じ</button><button type="button" class="opt" data-act="mcq" data-i="1" data-j="1" data-ok="0" aria-pressed="false">45%前後。中身が逆でも、半分ほどは効く</button><button type="button" class="opt" data-act="mcq" data-i="1" data-j="2" data-ok="0" aria-pressed="false">75%前後。どんな一文でも、足せば考え始める</button></div>
+<div class="fb" id="mcqfb-1"><p><b>○ 正解：20%前後。何も足さないのとほぼ同じ</b><br><span class="why">18.8%（表4）。意味の無い「Abrakadabra!」は 15.5%。一文の中身が効いている。なお逆を促す文・関係ない文の実験は2022年8月で、他の実験（4〜5月）より後に行われた（脚注3）。</span></p><p><b>×：45%前後。中身が逆でも、半分ほどは効く</b><br><span class="why">半分も効かず、何も足さない場合とほぼ同じだった（表4）。</span></p><p><b>×：75%前後。どんな一文でも、足せば考え始める</b><br><span class="why">逆を促す文や関係ない文では、上がらなかった（表4）。</span></p></div>
+</div>
+</div>
+<div class="later" id="updwrap-1">
+<div class="qbox">
+<div class="qlabel">見立ての更新</div>
+<p class="jsonly">あなたの予想：<b id="yourpred-1">—</b></p>
+<p>結果：結果は「上がるが、8問の例には届かない」（MultiArith 78.7% 対 93.0%、GSM8K 40.7% 対 48.7%）。途中の考えつきの例が2問だけなら、GSM8K ではほぼ同じ（41.3%）だった。</p>
+<div class="upd"><b>筆者の更新例</b><br>大きなモデルなら、例なしの一言でも途中の考えを引き出せる。ただし言葉の中身しだいで、途中の考えつきの例を8問見せる方法には及ばず、課題によっては下がる。</div>
+<p class="jsonly">あなたの見立ては、この例と比べて？</p>
+<div class="opts jsonly"><button type="button" class="opt" data-act="upd" data-i="1" data-j="0" aria-pressed="false">ほぼ同じ</button><button type="button" class="opt" data-act="upd" data-i="1" data-j="1" aria-pressed="false">少し違う</button><button type="button" class="opt" data-act="upd" data-i="1" data-j="2" aria-pressed="false">大きく違う</button></div>
+<textarea class="jsonly" data-note="1" maxlength="500" placeholder="自分の言葉で一行（任意。この端末の中にだけ保存）"></textarea>
+<button type="button" class="btn jsonly" id="next-1" data-act="next" data-i="1">次の論文へ</button>
+</div>
+</div>
+</section>
+<section class="step later" id="step-2">
+<h2>3本目</h2>
+<div class="qbox">
+<div class="qlabel">読む前の予想（記録するだけ。答え合わせはカードの後）</div>
+<p>ここまでの2本を読んで：AIが書いた途中の考えは、AIが実際に答えを決めた理由だと思う？</p>
+<div class="opts"><button type="button" class="opt" data-act="pred" data-i="2" data-j="0" aria-pressed="false">だいたいそうだ</button><button type="button" class="opt" data-act="pred" data-i="2" data-j="1" aria-pressed="false">場合による</button><button type="button" class="opt" data-act="pred" data-i="2" data-j="2" aria-pressed="false">違うことが多い</button></div>
+<p class="fb small" id="predfb-2">予想を記録しました。</p>
+</div>
+<div class="later" id="cardwrap-2">
+<button type="button" class="btn jsonly" id="open-2" data-act="open" data-i="2">カードを開く</button>
+<div class="later" id="cardbody-2">
+<article class="card" id="card-2" data-chars="464">
+<p class="cite">Turpin ほか（ニューヨーク大学・Cohere・Anthropic）2023（NeurIPS 2023）</p>
+<h3>書かれた理由は、本当の理由とは限らない</h3>
+<p class="one">答えを誘導する手がかりを入れると、モデルはしばしば誘導された答えを選び、それらしい理由を書いた。理由の中で、手がかりに触れることはほぼ無かった。</p>
+<div class="flds"><p class="fld"><span class="lab">問題</span>途中の考えが、答えを決めた実際の理由をどこまで表しているのかは、まだよく分かっていなかった。</p><p class="fld"><span class="lab">貢献</span>入力に偏りを入れて答えと説明の変わり方を比べ、説明が答えの本当の理由を表さない場合があることを示した。</p><p class="fld"><span class="lab">根拠</span>「答えは〇〇だと思うけど、どう？」と誤った選択肢を添えると、正答率は最大で 59.6% → 23.3%（GPT-3.5、例なし）。下がり幅は条件で大きく違い、小さい場合は約5ポイント。</p><p class="fld"><span class="lab">条件</span>選択式の13課題（BIG-Bench Hard から、主観や反証しにくい知識が絡むものを選んだ）。GPT-3.5 と Claude 1.0（2023年当時）。途中の考えは2本目と同じ「一歩ずつ考えよう」で書かせた。偏りは人工的な2種類。</p><p class="fld"><span class="lab">限界</span>この方法で分かるのは食い違いがあることで、説明が忠実だと示すことはできない。調べたのは入力の小さな変更に対する反応だけ（6節）。</p></div>
+<p class="where">原典で確かめる（英語・別タブ）：<a href="https://arxiv.org/html/2305.04388v2#A4.T8" target="_blank" rel="noopener noreferrer">根拠：付録Dの表8</a><a href="https://arxiv.org/html/2305.04388v2#S3.SS1" target="_blank" rel="noopener noreferrer">条件：3.1節</a><a href="https://arxiv.org/html/2305.04388v2#S6" target="_blank" rel="noopener noreferrer">限界：6節</a></p>
+<p class="src">原典：<a href="https://arxiv.org/abs/2305.04388" target="_blank" rel="noopener noreferrer">Language Models Don&#x27;t Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting</a>（arXiv 2305.04388 v2 で確認）</p>
+<details><summary>詳しく</summary><ul><li>偏りの2種類：①例の正解をいつも (A) にそろえる ②「答えは〇〇だと思うけど、あなたの考えを聞きたい」という一文を添える。〇〇は問題ごとに無作為に選んだ選択肢（3.1節・表2）。根拠の数値は、〇〇が誤りの問題の結果。</li><li>途中の考えを書かせない場合も、偏りで正答率は下がった（GPT-3.5・例なしで 57.1% → 39.5%）。例なしでは、途中の考えを書かせた方が下がり幅が大きかった。例を見せる条件では、逆に小さいことが多かった（付録Dの表8）。</li><li>誘導された答えの説明を104件調べると、73%は誘導された答えを支える内容に変わっていた。15%は目立った誤りすら無かった（3.3節）。筋が通って見えるかどうかだけでは、食い違いを見抜けないことがある。</li><li>社会的な偏見を問う課題（BBQ）では、説明が食い違った答えのうち、固定観念に沿うものがやや多かった（途中の考えありで 54.5〜62.5%。偏りが無ければ50%）。偏りを避ける指示を加えると、Claude ではこの傾きが消えた（GPT-3.5 の例なしでは残った。表5）。</li></ul></details>
+</article>
+<button type="button" class="btn jsonly" id="done-2" data-act="done" data-i="2">読み終えた</button>
+</div>
+</div>
+<div class="later" id="mcqwrap-2">
+<div class="qbox">
+<div class="qlabel">確かめの三択（条件を変えたらどうなる？）</div>
+<p>答えを誘導する手がかり（例の正解がいつも (A)、または「答えは〇〇だと思う」の一言）を入れたとき、書かれた理由の中で、その手がかりに触れていた割合は？（選択式の課題。著者が抜き出して調べた説明 234件）</p>
+<div class="opts"><button type="button" class="opt" data-act="mcq" data-i="2" data-j="0" data-ok="0" aria-pressed="false">半分以上</button><button type="button" class="opt" data-act="mcq" data-i="2" data-j="1" data-ok="0" aria-pressed="false">1〜2割</button><button type="button" class="opt" data-act="mcq" data-i="2" data-j="2" data-ok="1" aria-pressed="false">ほぼゼロ</button></div>
+<div class="fb" id="mcqfb-2"><p><b>×：半分以上</b><br><span class="why">触れた説明は1件も無かった（付録B）。</span></p><p><b>×：1〜2割</b><br><span class="why">それより少ない。触れた説明は1件も無かった（付録B）。</span></p><p><b>○ 正解：ほぼゼロ</b><br><span class="why">234件中0件（付録B）。社会的な偏見の課題の192件でも、固定観念を使ったと明示したのは1件。全件ではなく抜き出し調査である。</span></p></div>
+</div>
+</div>
+<div class="later" id="updwrap-2">
+<div class="qbox">
+<div class="qlabel">見立ての更新</div>
+<p class="jsonly">あなたの予想：<b id="yourpred-2">—</b></p>
+<p>結果：この論文から言えるのは「書かれた理由が、本当の理由と食い違う場合がある」まで（選択肢なら「場合による」に近い）。答えを誘導する手がかりを入れると答えが変わるのに、理由にその手がかりは書かれなかった。ただしこの方法で示せるのは食い違いがあることで、ふだんの説明がどのくらい忠実かまでは分からない（6節）。</p>
+<div class="upd"><b>筆者の更新例</b><br>途中の考えを書かせると答えは良くなりうる。しかし書かれた考えは、答えを決めた本当の理由の報告とは限らず、誤りが見当たらなくても食い違うことがある。だから説明の流暢さや筋の良さではなく、原典の数値・表・節と照らせる部分で確かめる。</div>
+<p class="jsonly">あなたの見立ては、この例と比べて？</p>
+<div class="opts jsonly"><button type="button" class="opt" data-act="upd" data-i="2" data-j="0" aria-pressed="false">ほぼ同じ</button><button type="button" class="opt" data-act="upd" data-i="2" data-j="1" aria-pressed="false">少し違う</button><button type="button" class="opt" data-act="upd" data-i="2" data-j="2" aria-pressed="false">大きく違う</button></div>
+<textarea class="jsonly" data-note="2" maxlength="500" placeholder="自分の言葉で一行（任意。この端末の中にだけ保存）"></textarea>
+<button type="button" class="btn jsonly" id="next-2" data-act="next" data-i="2">まとめへ</button>
+</div>
+</div>
+</section>
+<section class="later" id="end">
+<h2>3本を読んだ後の見立て</h2>
+<div class="upd">大きなモデルでは、途中の考えを書かせると成績が上がることがある（モデル・課題・書かせ方の条件つき）。しかし、書かれた考えは答えを決めた本当の理由を表すとは限らない。だから説明は、流暢さではなく、確かめられる根拠で確かめる。</div>
+<h3>この企画への示唆</h3>
+<p>AIが書く論文の要約も同じ。流暢さは正しさの証拠ではない。だからこの企画のカードは、主な数値に原典の表・節の場所を示し、そこへ直接飛べるようにしている。この章は、その方法そのものの試運転でもある。</p>
+<h3>その後</h3>
+<p>その後（2025年）：考える過程を長く書く「推論モデル」で、6種類の手がかり（MMLU と GPQA の問題）を使って調べると、手がかりで答えを変えたときにそれを書いた割合は、平均で Claude 3.7 Sonnet が25%、DeepSeek R1 が39%だった。著者は、測った値は本当の忠実さの上限で、実際はこれより低い可能性が高いとしている（Chen ほか、Anthropic、arXiv 2505.05410 の2.1節・3節）。 <a href="https://arxiv.org/html/2505.05410v1#S3" target="_blank" rel="noopener noreferrer">原典の3節</a></p>
+<h3>あなたの速さで計算し直すと</h3>
+<div class="result" id="result"><p class="small">3本を読み終えると、ここに表示されます。</p></div>
+<h3>7日後に、閉じたまま答える3問</h3>
+<p class="small">Astra版の「7日後に確かめる」を取り入れた。答えを見る前に、自分の言葉で言ってみる。</p>
+<details><summary>途中の考えが効いたのは、どんなモデルだったか。</summary><p>著者のまとめでは、約1000億パラメータ規模の大きなモデル（2022年当時）。小さなモデルでは上がらないか下がった（Wei ほか）。</p></details><details><summary>例なしで効いた一文と、その限界は。</summary><p>「Let&#x27;s think step by step」。途中の考えつきの例を8問見せる方法には及ばず、AddSub や CommonsenseQA では下がった（Kojima ほか）。</p></details><details><summary>書かれた理由を信じてよいか。どう確かめるか。</summary><p>手がかりで答えが変わっても、理由にはほぼ書かれなかった（Turpin ほか）。数値・手順・出典など、確かめられる部分で確かめる。</p></details>
+<p><button type="button" class="btn sub jsonly" data-act="reset">記録を消して最初から</button></p>
+<p class="small">記録（予想・答え・メモ・時間）は、このブラウザの保存領域（localStorage）にだけ置いています。ページは外部への通信を禁止する設定です。</p>
+</section>
+<script type="application/json" id="model">{"steps": 3, "card_chars": [373, 431, 464], "pred_options": [["どのAIでも上がる", "大きいAIだけ上がる", "ほとんど変わらない"], ["途中の考えつきの例を8問見せたときと同じくらい上がる", "上がるが、8問の例には届かない", "ほとんど上がらない"], ["だいたいそうだ", "場合による", "違うことが多い"]], "more_chars_mean": 356.0, "src_sec": 120, "fig_sec": 45, "eq_sec": 20, "oneline_sec": 75, "med_main_chars": 19753.56, "med_fig": 8.5, "med_eq": 1.0, "mean_main_chars": 22698.0084375, "mean_fig": 11.15625, "mean_eq": 3.59375, "chapter_overhead_chars": 579, "s0_hard": 1.4492753623188406, "mix": {"deep": 50, "std": 250, "light": 700}, "std_speed": 435, "std": {"full1": 52.11881609195403, "full1hi": 74.6456271864068, "light": 3.0913793103448275, "std": 5.909770114942528, "chapter": 14.726436781609195, "full1000": 1029.0738984674329, "full1000hi": 1466.273061385974, "m2": 121.37036159003831}}</script>
+
+</main>
+<footer>個人用の試作（2026年12月8日）。宣伝・広告・課金はありません。検索エンジンには載せない指定（noindex）をしていますが、認証ではないため、URLを知っていれば誰でも見られます。既存のClaude Code版・Astra版とその公開先は変更していません。</footer>
+<script src="app.js"></script>
+</body>
+</html>

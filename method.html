@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>方式｜1000-ai-summery 統合版</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><div class="bar-inner"><span class="site">統合版</span><a href="index.html">結論</a><a href="trial.html">試読</a><a href="numbers.html">数字</a><a href="method.html" aria-current="page">方式</a><a href="notes.html">出典</a></div></div>
+<main>
+
+<p class="kicker">方式</p>
+<h1>どこまで要約し、どう見せるか</h1>
+<div class="box"><b>結論：</b>単位は「問い1つ×3本の章」（S7）。中身は約400字のカード（S3）で、足りないときだけ開く（P3）。入口は問い駆動の試読（P4）にする。Claude Code版の型（S4）と Astra版の証拠の型（S5）は、カードの「詳しく」と退避先として使う。全訳（S0）は、精読する約50本を手元で読むときだけに使う。</div>
+
+<h2 id="q2">どこまで要約してよいか</h2>
+<ul>
+<li><b>下限：</b>問題・貢献・根拠・条件・限界の5つが残り、根拠の数値に原典の場所が付く長さまで。試作のカードは373〜464字（題・一行・5欄）で、全訳した本文（約2万字）の約2%。<span class="tag m">実測</span></li>
+<li><b>それ以上長くしない理由：</b>判断に要る5要素はこの長さで入り、長くすると時間が増える（K2）。また、原文の構成をなぞった長い要約ほど翻案に近づく（K5）。<span class="tag a">仮定</span>（筆者の判断）</li>
+<li><b>縮めてはいけない論文：</b>定理の仮定が3つ以上ある、比べる相手が多い、付録の文章が本文より長い、総説やポジション論文。これらは「精読の印」を付けて、カードに押し込まない。</li>
+<li><b>正当化の三本柱：</b>①判断に要る情報が残る（Claude Code版の試行で、一発の要約は範囲のずれと、負けた比較・仕組みの肝の抜けを見せた）②時間（1000本で全訳の約8分の1）③権利（事実と数値を自分の構成で書く。訳文を載せない）。</li>
+</ul>
+
+<h2 id="summary">要約の方式の比較</h2>
+<p class="small">基準は事前に決めた順（K1が最も重い）：K1 判断できるか／K2 時間（標準的な速さ）／K3 言い過ぎの危険の低さ／K4 残るか／K5 権利／K6 作る手間の少なさ／K7 スマホ。◎ 良い、○ 可、△ 弱い、× 不可。評価は筆者の判断 <span class="tag a">仮定</span>、時間は <span class="tag s">推計</span>。 S3 の名前は事前登録のまま。試読の3枚を390px幅で測ると、5欄の終わりまで1.2〜1.4画面、原典リンクまで含めると1.5〜1.7画面だった <span class="tag m">実測</span>。条件と限界を削らないことを優先し、K7 を ◎ から ○ に下げた。</p>
+<div class="scroll"><table>
+<thead><tr><th>方式</th><th>K1</th><th>K2</th><th>K3</th><th>K4</th><th>K5</th><th>K6</th><th>K7</th><th>一言</th></tr></thead>
+<tbody><tr><td>S0 全訳</td><td>◎</td><td>×<br><span class="small">52分</span></td><td>△</td><td>×</td><td>×</td><td>○</td><td>×</td><td class="small">量が多く、要点を自分で探す必要がある。公開できない（翻訳権）</td></tr><tr><td>S1 要旨の和訳だけ</td><td>△</td><td>◎<br><span class="small">1.3分</span></td><td>×</td><td>×</td><td>△</td><td>◎</td><td>◎</td><td class="small">要旨は成果を伝える要約で、条件や限界が省かれやすい。公開するなら翻訳にあたる</td></tr><tr><td>S2 一発の要約</td><td>△</td><td>◎<br><span class="small">1.6分</span></td><td>×</td><td>×</td><td>○</td><td>◎</td><td>○</td><td class="small">Claude Code版の試行：範囲のずれ63件中9件、仕組みの肝と負けた比較が抜け、三択は読まずに解けた（6問中6問）</td></tr><tr><td>S3 一画面カード</td><td>○</td><td>◎<br><span class="small">3.1分</span></td><td>○</td><td>○</td><td>◎</td><td>○</td><td>○</td><td class="small">5欄の基準を満たせば判断できる。満たさない論文は退避。実測では一画面に収まらない（表の上の注）</td></tr><tr><td>S4 構造化（Claude Code版）</td><td>◎</td><td>○<br><span class="small">8.2分</span></td><td>○</td><td>○</td><td>○</td><td>△</td><td>△</td><td class="small">13欄。スマホでは長い</td></tr><tr><td>S5 証拠の型（Astra版）</td><td>◎</td><td>○<br><span class="small">6分</span></td><td>◎</td><td>○</td><td>○</td><td>△</td><td>○</td><td class="small">どこまで言えるかに強い。型の判定に手間</td></tr><tr><td>S6 長い解説</td><td>○</td><td>△<br><span class="small">12分</span></td><td>△</td><td>×</td><td>△</td><td>×</td><td>△</td><td class="small">要点が物語に埋もれる。原文の構成をなぞりやすい</td></tr><tr><td>S7 問い駆動の連鎖</td><td>◎</td><td>◎<br><span class="small">4.9分/本</span></td><td>◎</td><td>◎</td><td>◎</td><td>△</td><td>◎</td><td class="small">次の論文が前の論文の限界を突く。三本の組み立てに手間</td></tr></tbody>
+</table></div>
+
+<h2 id="present">見せ方の比較</h2>
+<div class="scroll"><table><thead><tr><th>見せ方</th><th>評価</th></tr></thead><tbody><tr><td>P1 縦に長い1ページ</td><td>参照には向くが、入口には向かない。両版とも入口がこれで、本人の感想は「つまり何なのか分からない」だった</td></tr><tr><td>P2 横スワイプのカード</td><td>スマホで軽いが、全体の構造が見えず、戻りにくい。理解を高める証拠は見つけていない</td></tr><tr><td>P3 段階的に開く</td><td>カードだけで判断でき、足りないときだけ開く。読む量を減らしても退避先が残る</td></tr><tr><td>P4 問い駆動の試読</td><td>予想（読む前のテスト）と三択（思い出す練習、直後に正解）と更新が入る。1本あたり約2分増えるが、残りやすさは最も高い</td></tr><tr><td>P5 一覧表</td><td>復習と比較に強い。初めて読むには向かない。スマホでは横にはみ出す</td></tr><tr><td>P6 地図から入る</td><td>全体像には役立つが、具体的な体験の前に見せても伝わりにくい。一章を読んだ後に見せる</td></tr></tbody></table></div>
+<p>採用：入口は P4（一章を試す）→ 各カードは P3（開いて詳しく）→ 章を読み終えたら P6（問いの地図）で次へ → 復習は P5（一覧表）。P1 は、このページのような参照用だけにする。</p>
+<p class="small">裏付け <span class="tag e">外部研究</span>：テストをした方が2日後・1週間後に多く残った（Roediger & Karpicke 2006）。読む前のテストは、間違えても後の学習を良くした（Richland, Kornell & Kao 2009）。多肢選択の誤った選択肢を読むと、それを後で答えてしまう害があり（Roediger & Marsh 2005）、直後に正解を示すと減る（Butler & Roediger 2008）。画面では分かった気になりやすい（Clinton 2019）。いずれも両版の調査で確認済みの文献か、要旨で確かめた文献。</p>
+
+<h2 id="criteria">短くても判断できる基準</h2>
+<p>カードだけを読んだ人が、5要素の確認問い（各1問）に答えられれば合格。次の6点で点検する。特に「条件」と「限界」を落としたカードは、他が良くても不合格（Claude Code版の試行で、一発の要約の問題は、限定や範囲のずれと、負けた比較・指標の定義の抜けに集まった。どちらも条件と限界にあたる）。</p>
+<div class="scroll"><table>
+<thead><tr><th>点検</th><th>1本目</th><th>2本目</th><th>3本目</th></tr></thead>
+<tbody><tr><td>5つの欄（問題・貢献・根拠・条件・限界）が各1文以上ある</td><td>○</td><td>○</td><td>○</td></tr><tr><td>根拠に数値が1つ以上あり、原典の表・節の場所が付いている</td><td>○</td><td>○</td><td>○</td></tr><tr><td>条件に「どのモデル・データ・設定で」がある</td><td>○</td><td>○</td><td>○</td></tr><tr><td>限界に「この論文から言えないこと」が1つ以上ある</td><td>○（著者の記述）</td><td>○（表の数値）</td><td>○（著者の記述）</td></tr><tr><td>三択がカードを読まないと当てにくい（条件を変えた予測）</td><td>○</td><td>○</td><td>○</td></tr><tr><td>一行が条件を落とした言い過ぎになっていない</td><td>○</td><td>○</td><td>○</td></tr></tbody>
+<caption>試読の3枚の自己点検（独立の照合を受けて直した後）。直す前の版は、一行・見出しが条件を落としていると3枚とも指摘された。照合の結果は<a href="notes.html#verify">検証の記録</a>。</caption>
+</table></div>
+
+<h2 id="fallback">短すぎるときの退避先</h2>
+<ol>
+<li><b>カード内の「詳しく」</b>：分解実験、他の数値、著者の解釈（試読では1本あたり約356字、標準の速さで約49秒）。</li>
+<li><b>原典の該当箇所へ直接</b>：カードの主な数値に、arXiv の HTML 版の表・節へのリンクを付ける（英語。手元で機械翻訳して読むのは私的使用の範囲）。</li>
+<li><b>精読の印</b>：その論文は短い型に押し込まず、本文を通読する（全訳1本 約52分〜75分）。1000本のうち約50本を想定。</li>
+</ol>
+<p class="small">「付録が本文より長い」の目安は、表や例を含めると32本中7本が当てはまり、試読の3本も入ってしまう（付録の大半がプロンプトの例の表）。そこで「付録の<b>文章</b>が本文より長い」に絞った（32本中1本）。事前登録からの変更として記録した。</p>
+
+<h2 id="chain">試読の三本の選び方</h2>
+<p>候補6つを、事前に決めた9つの基準（各0〜2点。「問いの切実さ」と「更新の強さ」は2倍、満点22）で採点した。筆者の採点の後、筆者の点を見ない独立の採点者（別のAIエージェント）にも採点させた。</p>
+<div class="scroll"><table>
+<thead><tr><th>候補</th><th class="n">筆者</th><th class="n">独立</th><th class="n">平均</th></tr></thead>
+<tbody><tr><td>A JGLUE→MultiNLI→HANS</td><td class="n">15</td><td class="n">20</td><td class="n">17.5</td></tr><tr><td>B MultiNLI→Gururangan→HANS</td><td class="n">16</td><td class="n">19</td><td class="n">17.5</td></tr><tr><td>C 思考の連鎖→一歩ずつ→書かれた理由</td><td class="n">20</td><td class="n">19</td><td class="n">19.5</td></tr><tr><td>D スケーリング則→Chinchilla→創発の見直し</td><td class="n">16</td><td class="n">14</td><td class="n">15</td></tr><tr><td>E InstructGPT→DPO→迎合</td><td class="n">11</td><td class="n">10</td><td class="n">10.5</td></tr><tr><td>F 要約の忠実性→FActScore→LLM要約の評価</td><td class="n">16</td><td class="n">18</td><td class="n">17</td></tr></tbody>
+<caption>決定は事前の手順どおり筆者の採点で行った（C）。2人の平均でも C が首位。独立の採点だけでは A が1点差で首位になる。</caption>
+</table></div>
+<ul>
+<li><b>選んだ C の理由：</b>問いが ChatGPT を使う人の実感に近い。1本目で「大きいモデルだけ効く」、2本目で「例なしの一言でも効くが限界がある」、3本目で「書かれた理由は本当の理由とは限らない」と、見立てが3回変わり、最後に逆転がある。数式が要らず、数値は表で確かめられる。</li>
+<li><b>食い違い：</b>独立の採点者は A（JGLUE→MultiNLI→HANS）を20点で首位とした。分かれたのは、A の「更新の強さ」などで、独立の採点者自身も MultiNLI を「最も弱い環」と書いた。また、Astra版の資料で A が以前の試読案だったことを見ており、引きずられた可能性を自ら申告した。</li>
+<li><b>A の扱い：</b>本人が例に挙げ、独立の採点で首位だったので、2章目の候補にする（日本語の評価データから入れる）。</li>
+<li><b>独立の採点から取り入れた指摘：</b>「約1000億パラメータ以上で効く」は2022年当時のモデルでの話で、今のモデルには当てはまらない可能性がある。カードの条件に明記した。</li>
+</ul>
+
+<h2 id="merge">両版をどう統合したか</h2>
+<div class="scroll"><table>
+<thead><tr><th>論点</th><th>Claude Code版</th><th>Astra版</th><th>統合版</th></tr></thead>
+<tbody>
+<tr><td>何を作るか</td><td>1000本の要約ページ（13欄の型。本文の要約は2,000字まで）</td><td>8つの問いに沿った読書案内</td><td>問い1つ×3本の章。カードは約400字（スマホで1〜1.5画面）</td></tr>
+<tr><td>1本の時間</td><td>上限15分（1000本で250時間）</td><td>週3本で334週</td><td>標準で約5.9分、精読50本は約68分。1000本で約120時間</td></tr>
+<tr><td>確かめ方</td><td>三択（思い出す練習）</td><td>7日後に初見の例で説明</td><td>読む前の予想＋三択＋見立ての更新＋7日後の3問</td></tr>
+<tr><td>誤りへの備え</td><td>主張の台帳と照合</td><td>証拠の種類で、言える範囲を変える</td><td>5要素の基準（条件・限界が無いカードは不合格）＋原典の表・節へ直接リンク</td></tr>
+<tr><td>権利</td><td>図は載せない。台帳から書く</td><td>図表を転載しない</td><td>同じ。全訳は手元の比較基準だけ</td></tr>
+</tbody></table></div>
+
+</main>
+<footer>個人用の試作（2026年12月8日）。宣伝・広告・課金はありません。検索エンジンには載せない指定（noindex）をしていますが、認証ではないため、URLを知っていれば誰でも見られます。既存のClaude Code版・Astra版とその公開先は変更していません。</footer>
+</body>
+</html>

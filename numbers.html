@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>数字｜1000-ai-summery 統合版</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><div class="bar-inner"><span class="site">統合版</span><a href="index.html">結論</a><a href="trial.html">試読</a><a href="numbers.html" aria-current="page">数字</a><a href="method.html">方式</a><a href="notes.html">出典</a></div></div>
+<main>
+
+<p class="kicker">数字</p>
+<h1>全訳の量と、読む時間</h1>
+<div class="box">
+<p><b>まとめ（標準的な速さ）</b></p>
+<ul>
+<li>全訳1本（中央値）：約2万字、約52分〜75分 <span class="tag s">推計</span></li>
+<li>一章（3本）の全訳：約6.6万字、約2.8時間〜4.1時間。この方式の実物の一章：3,096字 <span class="tag m">実測</span>、約15分 <span class="tag s">推計</span></li>
+<li>1000本の全訳：約2,300万字、約1,000時間〜1,500時間。この方式（精読50・標準250・軽い700）：約120時間 <span class="tag s">推計</span></li>
+</ul>
+</div>
+
+<h2>1. 全訳すると何字か</h2>
+<p>arXiv の HTML 版で読める論文32本の語数を、部分ごとに数えた <span class="tag m">実測</span>。数式は字数に入れていない（訳さずにそのまま残るため。読む時間は別に足す）。図の画像も字数に入れず、数だけ数えた。</p>
+<div class="scroll"><table>
+<thead><tr><th>範囲</th><th>含むもの</th><th class="n">英語の語数（中央値）</th><th class="n">日本語の字数（中央値）</th><th class="n">論文による幅（四分位）</th><th class="n">訳し方による幅</th></tr></thead>
+<tbody><tr><td>本文</td><td>要旨・本文・脚注・図表の説明・表の中身</td><td class="n">5,932</td><td class="n">2万</td><td class="n">1.8万〜2.2万</td><td class="n">1.8万〜2.3万</td></tr><tr><td>＋付録</td><td>上に付録を足す</td><td class="n">10,002</td><td class="n">3.3万</td><td class="n">2.2万〜5万</td><td class="n">3.1万〜3.9万</td></tr><tr><td>＋参考文献</td><td>上に参考文献の一覧を足す</td><td class="n">11,862</td><td class="n">3.9万</td><td class="n">2.9万〜5.6万</td><td class="n">3.6万〜4.6万</td></tr></tbody>
+<caption>語数は <span class="tag m">実測</span>、字数は語数×比率の <span class="tag s">推計</span>。四分位は32本の中央の半分が入る幅。訳し方による幅は、比率を論文ごとの最小〜最大（3.05〜3.91）で計算。</caption>
+</table></div>
+<ul>
+<li>本文の図と表：中央値8.5個（5〜41）。付録にはさらに中央値11.5個 <span class="tag m">実測</span></li>
+<li>別行の数式：本文で中央値1個（0〜32）<span class="tag m">実測</span></li>
+<li>付録が本文より長い論文：7本（表や例を含めて比べた場合）。文章だけで比べると1本（DeepSeek-R1）<span class="tag m">実測</span></li>
+<li>最も長い本文は GPT-3（約7.4万字）、最も短いのは Chain of Density（約8,100字）<span class="tag s">推計</span></li>
+<li>1000本では、平均の長さで約2,300万字、中央値の長さで約2,000万字。付録まで訳すと約4,100万字 <span class="tag s">推計</span></li>
+</ul>
+<p class="note">標本の偏り：有名な2015〜2025年の論文が中心で、多くは大規模言語モデルの論文。1000本の候補には古典（1959年の最短経路、1988年の時間差学習など）も入り、短い論文が多いので、平均は下がる可能性がある。</p>
+
+<h2>2. 英語1語は、日本語で何字になるか</h2>
+<p>8本の論文から、事前に決めた規則（要旨、本文の1/3と2/3の位置の段落、最初の図表の説明）で32段落・3,301語を抜き出し、AIで2通りに全訳して数えた <span class="tag m">実測</span>。</p>
+<div class="scroll"><table>
+<thead><tr><th>訳し方</th><th class="n">日本語の字数</th><th class="n">1語あたり</th></tr></thead>
+<tbody>
+<tr><td>原文に忠実な訳</td><td class="n">10,909</td><td class="n">3.31</td></tr>
+<tr><td>読みやすさ優先の訳</td><td class="n">11,055</td><td class="n">3.35</td></tr>
+</tbody>
+<caption>字数は空白以外のすべての文字（句読点・英字・数字を含む）。句読点を除くと約3.05。英字・数字が約17%を占める（モデル名や引用「Brown et al., 2020」などを英字のまま残すため）。段落ごとでは2.1〜4.29、論文ごとでは3.05〜3.91。</caption>
+</table></div>
+<p>翻訳業界でよく使われる換算（英語1語＝日本語約2字）や、ほかの報告の約2.5字より多い <span class="tag e">外部研究</span>。考えられる理由は、英語から日本語への訳は説明を補って長くなること、英字の名前と引用を1字ずつ数えたこと。訳文は公開しない（量と時間を測る比較の基準として手元でだけ使う）。</p>
+<p class="note">感度：比率を2.0にすると、全訳の字数と時間は約40%減る（1本の中央値 約1.2万字）。</p>
+
+<h2>3. 読む速さ（3種類の読者）</h2>
+<ul>
+<li>日本語の黙読：大学生200人の平均653字/分、標準偏差174。遅い人と速い人で約3.7倍の差。550字/分以下が約30%、550〜750が約40%、750以上が約30%（易しい小説、iPad、縦書き。Kobayashi & Kawashima 2018）<span class="tag e">外部研究</span></li>
+<li>専門的な内容を「学ぶ」読み方は、普通に読むときの約2/3の速さ（英語の大学生：学ぶ読み200語/分、普通の読み300語/分。Carver 1997）。これを日本語にも当てはめた <span class="tag a">仮定</span></li>
+<li>全訳の文章（専門用語・数式の説明が多い）はさらに遅い場合がある。上側の幅として1.45倍（覚える読み138語/分との比）<span class="tag a">仮定</span></li>
+<li>速読は、理解を落とさずに2〜3倍速くするのは難しい（Rayner ほか 2016）<span class="tag e">外部研究</span></li>
+<li>研究者が論文1本を読む時間は平均約32分（Tenopir ほか、2012年の調査）<span class="tag e">外部研究</span>。ここでの全訳1本・約52分は「全部を読む」場合なので、これより長いのは筋が通る。</li>
+<li>画面で読むと、説明文の理解は紙よりやや下がり（効果量 −0.32）、自分の理解を高く見積もりやすい（Clinton 2019）。時間に追われると差が出やすい（Delgado ほか 2018）<span class="tag e">外部研究</span>。→ 試読では時間を計るが、読み終えるまで表示しない。三択で理解を確かめる。</li>
+</ul>
+<p>読者の3種類 <span class="tag a">仮定</span>：ゆっくり＝平均−標準偏差、標準＝平均、速い＝平均＋標準偏差。それぞれに2/3を掛けて、320・435・550字/分とした。</p>
+
+<h2>4. 1本の時間：方式別の内訳</h2>
+<p>1本の時間 ＝ 字数÷速さ（本文）＋ 図表の数×45秒（図表）＋ 三択の数×（40秒＋解説を読む時間）（三択）＋ 予想45秒・更新30秒・一行のまとめ75秒（考える）。</p>
+<p class="small">図表45秒（30〜60秒）<span class="tag a">仮定</span>、三択40秒（多肢選択1問の解答時間の平均 約39秒。Kennette & McGuckin 2025）<span class="tag e">外部研究</span>、予想・更新・一行 <span class="tag a">仮定</span>、原典の該当箇所を1つ確かめる2分 <span class="tag a">仮定</span>。</p>
+<h3>標準（653字/分 → 435字/分）</h3><div class="scroll"><table><thead><tr><th>方式</th><th class="n">字数</th><th class="n">本文</th><th class="n">図表</th><th class="n">三択</th><th class="n">考える</th><th class="n">合計</th></tr></thead><tbody><tr><td>S0 全訳（本文・図表の説明・表の中身）</td><td class="n">20,000</td><td class="n">45.4</td><td class="n">6.7</td><td class="n">0.0</td><td class="n">0.0</td><td class="n"><b>52分〜75分</b></td></tr><tr><td>S0A 全訳（付録まで）</td><td class="n">31,000</td><td class="n">72.1</td><td class="n">15.3</td><td class="n">0.0</td><td class="n">0.0</td><td class="n"><b>87分〜125分</b></td></tr><tr><td>S1 要旨（abstract）の和訳だけ</td><td class="n">560</td><td class="n">1.3</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">0.0</td><td class="n"><b>1.3分</b></td></tr><tr><td>S2 一発の要約（ポン出し）</td><td class="n">700</td><td class="n">1.6</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">0.0</td><td class="n"><b>1.6分</b></td></tr><tr><td>S3 一画面カード＋三択1問</td><td class="n">420</td><td class="n">1.0</td><td class="n">0.0</td><td class="n">0.9</td><td class="n">1.2</td><td class="n"><b>3.1分</b></td></tr><tr><td>S5 証拠の型で欄を変える要約（Astra版の型）＋三択2問</td><td class="n">1,200</td><td class="n">2.9</td><td class="n">0.0</td><td class="n">1.9</td><td class="n">1.2</td><td class="n"><b>6分</b></td></tr><tr><td>S4 構造化要約（Claude Code版の型）＋三択3問</td><td class="n">1,800</td><td class="n">4.1</td><td class="n">0.0</td><td class="n">2.8</td><td class="n">1.2</td><td class="n"><b>8.2分</b></td></tr><tr><td>S6 長い解説（ブログ型）</td><td class="n">4,500</td><td class="n">10.3</td><td class="n">1.5</td><td class="n">0.0</td><td class="n">0.0</td><td class="n"><b>12分</b></td></tr><tr><td>S7 実物の一章（3本）</td><td class="n">3,096</td><td class="n">7.1</td><td class="n">0</td><td class="n">2.6</td><td class="n">5.0</td><td class="n"><b>15分</b>（詳しくも開くと17分）</td></tr></tbody><caption><span class="tag s">推計</span> 単位は分。字数は全訳が中央値の論文、要約は想定の長さ（S3 と S7 は実物）。</caption></table></div><details><summary>ゆっくり（普通の文章で 479字/分 → 学ぶ読みで 320字/分）</summary><div class="scroll"><table><thead><tr><th>方式</th><th class="n">字数</th><th class="n">本文</th><th class="n">図表</th><th class="n">三択</th><th class="n">考える</th><th class="n">合計</th></tr></thead><tbody><tr><td>S0 全訳（本文・図表の説明・表の中身）</td><td class="n">20,000</td><td class="n">61.7</td><td class="n">6.7</td><td class="n">0.0</td><td class="n">0.0</td><td class="n"><b>68分〜98分</b></td></tr><tr><td>S0A 全訳（付録まで）</td><td class="n">31,000</td><td class="n">98.0</td><td class="n">15.3</td><td class="n">0.0</td><td class="n">0.0</td><td class="n"><b>113分〜162分</b></td></tr><tr><td>S1 要旨（abstract）の和訳だけ</td><td class="n">560</td><td class="n">1.7</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">0.0</td><td class="n"><b>1.7分</b></td></tr><tr><td>S2 一発の要約（ポン出し）</td><td class="n">700</td><td class="n">2.2</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">0.0</td><td class="n"><b>2.2分</b></td></tr><tr><td>S3 一画面カード＋三択1問</td><td class="n">420</td><td class="n">1.3</td><td class="n">0.0</td><td class="n">0.9</td><td class="n">1.2</td><td class="n"><b>3.5分</b></td></tr><tr><td>S5 証拠の型で欄を変える要約（Astra版の型）＋三択2問</td><td class="n">1,200</td><td class="n">3.9</td><td class="n">0.0</td><td class="n">2.1</td><td class="n">1.2</td><td class="n"><b>7.2分</b></td></tr><tr><td>S4 構造化要約（Claude Code版の型）＋三択3問</td><td class="n">1,800</td><td class="n">5.6</td><td class="n">0.0</td><td class="n">3.1</td><td class="n">1.2</td><td class="n"><b>10分</b></td></tr><tr><td>S6 長い解説（ブログ型）</td><td class="n">4,500</td><td class="n">14.1</td><td class="n">1.5</td><td class="n">0.0</td><td class="n">0.0</td><td class="n"><b>16分</b></td></tr><tr><td>S7 実物の一章（3本）</td><td class="n">3,096</td><td class="n">9.7</td><td class="n">0</td><td class="n">2.8</td><td class="n">5.0</td><td class="n"><b>18分</b>（詳しくも開くと21分）</td></tr></tbody><caption><span class="tag s">推計</span> 単位は分。字数は全訳が中央値の論文、要約は想定の長さ（S3 と S7 は実物）。</caption></table></div></details><details><summary>速い（827字/分 → 550字/分）</summary><div class="scroll"><table><thead><tr><th>方式</th><th class="n">字数</th><th class="n">本文</th><th class="n">図表</th><th class="n">三択</th><th class="n">考える</th><th class="n">合計</th></tr></thead><tbody><tr><td>S0 全訳（本文・図表の説明・表の中身）</td><td class="n">20,000</td><td class="n">35.9</td><td class="n">6.7</td><td class="n">0.0</td><td class="n">0.0</td><td class="n"><b>43分〜61分</b></td></tr><tr><td>S0A 全訳（付録まで）</td><td class="n">31,000</td><td class="n">57.0</td><td class="n">15.3</td><td class="n">0.0</td><td class="n">0.0</td><td class="n"><b>72分〜103分</b></td></tr><tr><td>S1 要旨（abstract）の和訳だけ</td><td class="n">560</td><td class="n">1.0</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">0.0</td><td class="n"><b>1分</b></td></tr><tr><td>S2 一発の要約（ポン出し）</td><td class="n">700</td><td class="n">1.3</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">0.0</td><td class="n"><b>1.3分</b></td></tr><tr><td>S3 一画面カード＋三択1問</td><td class="n">420</td><td class="n">0.8</td><td class="n">0.0</td><td class="n">0.8</td><td class="n">1.2</td><td class="n"><b>2.8分</b></td></tr><tr><td>S5 証拠の型で欄を変える要約（Astra版の型）＋三択2問</td><td class="n">1,200</td><td class="n">2.3</td><td class="n">0.0</td><td class="n">1.8</td><td class="n">1.2</td><td class="n"><b>5.3分</b></td></tr><tr><td>S4 構造化要約（Claude Code版の型）＋三択3問</td><td class="n">1,800</td><td class="n">3.3</td><td class="n">0.0</td><td class="n">2.7</td><td class="n">1.2</td><td class="n"><b>7.2分</b></td></tr><tr><td>S6 長い解説（ブログ型）</td><td class="n">4,500</td><td class="n">8.2</td><td class="n">1.5</td><td class="n">0.0</td><td class="n">0.0</td><td class="n"><b>9.7分</b></td></tr><tr><td>S7 実物の一章（3本）</td><td class="n">3,096</td><td class="n">5.6</td><td class="n">0</td><td class="n">2.5</td><td class="n">5.0</td><td class="n"><b>13分</b>（詳しくも開くと15分）</td></tr></tbody><caption><span class="tag s">推計</span> 単位は分。字数は全訳が中央値の論文、要約は想定の長さ（S3 と S7 は実物）。</caption></table></div></details>
+<p>この方式の深さ（標準的な速さ）<span class="tag s">推計</span>：軽い＝カード＋三択1問 約3.1分。標準＝軽い＋詳しく＋原典を1か所 約5.9分。精読＝標準＋本文の全訳を通読 約68分（平均の長さの論文）。</p>
+
+<h2>5. 一章（実物）の時間</h2>
+<p>試作した一章を数えた <span class="tag m">実測</span>：導入161字、カード373・431・464字、予想547字、三択428字＋解説265字、更新274字、まとめ418字。「詳しく」は3本で1068字（開くのは任意）。</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th class="n">ゆっくり</th><th class="n">標準</th><th class="n">速い</th></tr></thead>
+<tbody>
+<tr><td>この方式の一章</td><td class="n">18分</td><td class="n">15分</td><td class="n">13分</td></tr>
+<tr><td>同・詳しくも開く</td><td class="n">21分</td><td class="n">17分</td><td class="n">15分</td></tr>
+<tr><td>同じ3本の全訳（本文・図表、約6.6万字、図表24個）</td><td class="n">3.8時間〜5.4時間</td><td class="n">2.8時間〜4.1時間</td><td class="n">2.3時間〜3.3時間</td></tr>
+</tbody>
+<caption><span class="tag s">推計</span> 一章の内訳（標準）：本文7.1分・三択2.6分・考える5.0分。読む時間より考える時間の方が長い。</caption>
+</table></div>
+
+<h2>6. 1000本の時間</h2>
+<div class="scroll"><table>
+<thead><tr><th>混ぜ方</th><th class="n">ゆっくり</th><th class="n">標準</th><th class="n">速い</th></tr></thead>
+<tbody><tr><td>M1 全部を標準の深さ</td><td class="n">130時間<br><span class="small">約8か月</span></td><td class="n">110時間<br><span class="small">約7か月</span></td><td class="n">100時間<br><span class="small">約7か月</span></td></tr><tr><td>M2 現実案：精読50・標準250・軽い700</td><td class="n">150時間<br><span class="small">約10か月</span></td><td class="n">120時間<br><span class="small">約8か月</span></td><td class="n">110時間<br><span class="small">約7か月</span></td></tr><tr><td>M3 軽さ優先：精読10・標準90・軽い900</td><td class="n">79時間<br><span class="small">約5か月</span></td><td class="n">68時間<br><span class="small">約4か月</span></td><td class="n">62時間<br><span class="small">約4か月</span></td></tr><tr><td>全訳を全部読む（本文・図表）</td><td class="n">1,300時間〜1,900時間<br><span class="small">約7.4年〜</span></td><td class="n">1,000時間〜1,500時間<br><span class="small">約5.6年〜</span></td><td class="n">850時間〜1,200時間<br><span class="small">約4.6年〜</span></td></tr></tbody>
+<caption><span class="tag s">推計</span> 下段の小さい数字は1日30分で読んだ場合の期間。精読・標準の論文は3本ずつ章にまとめ、章ごとに導入とまとめ・一行のまとめを足した。全訳の幅は、専門的な訳文で1.45倍遅くなる場合まで。</caption>
+</table></div>
+<p>比較：Claude Code版は1本15分の上限で1000本＝250時間、Astra版は週3本で334週と置いていた。この方式の標準の深さ（約5.9分）は、Claude Code版の型より短いカードと「開いて詳しく」に分けた結果である。</p>
+
+<h2>7. 前提を変えると</h2>
+<ul>
+<li>英語1語あたりの字数を外部の目安2.0にすると：全訳の時間は約40%減る。この方式の時間はほぼ変わらない（カードの字数は実物で数えたため）。</li>
+<li>図表1つを30秒／60秒にすると：全訳1本は約50分／約54分。</li>
+<li>三択を30秒／60秒にすると：カード1枚は約2.9分／約3.4分。</li>
+<li>試読を終えると、本文・三択・考える時間を、あなたの実測の値に置き換えて計算し直す（<a href="trial.html">試読</a>の最後）。</li>
+</ul>
+
+<details><summary>標本32本の一覧（語数）</summary>
+<div class="scroll"><table>
+<thead><tr><th>arXiv</th><th>題</th><th class="n">本文</th><th class="n">図表の説明と中身</th><th class="n">付録</th><th class="n">参考文献</th><th class="n">図表</th><th class="n">数式</th></tr></thead>
+<tbody><tr><td>1512.03385</td><td>Deep Residual Learning for Image Recognition</td><td class="n">4,649</td><td class="n">734</td><td class="n">2,507</td><td class="n">971</td><td class="n">13</td><td class="n">2</td></tr><tr><td>1704.05426</td><td>A Broad-Coverage Challenge Corpus for Sentence Understanding</td><td class="n">4,430</td><td class="n">966</td><td class="n">0</td><td class="n">1,244</td><td class="n">6</td><td class="n">0</td></tr><tr><td>1706.03762</td><td>Attention Is All You Need</td><td class="n">3,728</td><td class="n">581</td><td class="n">0</td><td class="n">946</td><td class="n">9</td><td class="n">5</td></tr><tr><td>1803.02324</td><td>Annotation Artifacts in Natural Language Inference Data</td><td class="n">2,337</td><td class="n">377</td><td class="n">0</td><td class="n">800</td><td class="n">7</td><td class="n">1</td></tr><tr><td>1810.04805</td><td>BERT: Pre-training of Deep Bidirectional Transformers for La</td><td class="n">4,993</td><td class="n">702</td><td class="n">2,140</td><td class="n">1,721</td><td class="n">9</td><td class="n">0</td></tr><tr><td>1902.01007</td><td>Right for the Wrong Reasons: Diagnosing Syntactic Heuristics</td><td class="n">5,336</td><td class="n">594</td><td class="n">3,479</td><td class="n">1,776</td><td class="n">6</td><td class="n">0</td></tr><tr><td>2001.08361</td><td>Scaling Laws for Neural Language Models</td><td class="n">6,998</td><td class="n">971</td><td class="n">2,261</td><td class="n">1,265</td><td class="n">18</td><td class="n">32</td></tr><tr><td>2005.00661</td><td>On Faithfulness and Factuality in Abstractive Summarization</td><td class="n">5,373</td><td class="n">1,079</td><td class="n">923</td><td class="n">2,117</td><td class="n">8</td><td class="n">0</td></tr><tr><td>2005.11401</td><td>Retrieval-Augmented Generation for Knowledge-Intensive NLP T</td><td class="n">4,720</td><td class="n">601</td><td class="n">1,348</td><td class="n">2,707</td><td class="n">7</td><td class="n">3</td></tr><tr><td>2005.14165</td><td>Language Models are Few-Shot Learners</td><td class="n">18,116</td><td class="n">4,200</td><td class="n">10,863</td><td class="n">3,515</td><td class="n">41</td><td class="n">0</td></tr><tr><td>2006.11239</td><td>Denoising Diffusion Probabilistic Models</td><td class="n">3,500</td><td class="n">296</td><td class="n">1,477</td><td class="n">1,923</td><td class="n">10</td><td class="n">14</td></tr><tr><td>2010.11929</td><td>An Image is Worth 16x16 Words: Transformers for Image Recogn</td><td class="n">4,153</td><td class="n">422</td><td class="n">3,410</td><td class="n">1,467</td><td class="n">8</td><td class="n">1</td></tr><tr><td>2106.09685</td><td>LoRA: Low-Rank Adaptation of Large Language Models</td><td class="n">5,642</td><td class="n">1,038</td><td class="n">3,676</td><td class="n">1,872</td><td class="n">11</td><td class="n">4</td></tr><tr><td>2112.10752</td><td>High-Resolution Image Synthesis with Latent Diffusion Models</td><td class="n">4,926</td><td class="n">1,396</td><td class="n">5,109</td><td class="n">2,853</td><td class="n">20</td><td class="n">4</td></tr><tr><td>2201.11903</td><td>Chain-of-Thought Prompting Elicits Reasoning in Large Langua</td><td class="n">5,084</td><td class="n">429</td><td class="n">13,125</td><td class="n">2,492</td><td class="n">8</td><td class="n">0</td></tr><tr><td>2203.02155</td><td>Training language models to follow instructionswith human fe</td><td class="n">10,753</td><td class="n">1,498</td><td class="n">13,362</td><td class="n">2,905</td><td class="n">11</td><td class="n">2</td></tr><tr><td>2203.15556</td><td>Training Compute-Optimal Large Language Models</td><td class="n">5,587</td><td class="n">1,338</td><td class="n">4,306</td><td class="n">2,726</td><td class="n">17</td><td class="n">4</td></tr><tr><td>2205.11916</td><td>Large Language Models are Zero-Shot Reasoners</td><td class="n">4,896</td><td class="n">1,125</td><td class="n">12,454</td><td class="n">2,253</td><td class="n">9</td><td class="n">0</td></tr><tr><td>2206.07682</td><td>Emergent Abilities of Large Language Models</td><td class="n">5,589</td><td class="n">702</td><td class="n">3,483</td><td class="n">3,266</td><td class="n">5</td><td class="n">0</td></tr><tr><td>2210.03629</td><td>ReAct: Synergizing Reasoning and Acting in Language Models</td><td class="n">5,398</td><td class="n">429</td><td class="n">8,793</td><td class="n">1,454</td><td class="n">5</td><td class="n">0</td></tr><tr><td>2301.13848</td><td>Benchmarking Large Language Models for News Summarization</td><td class="n">5,042</td><td class="n">505</td><td class="n">0</td><td class="n">2,068</td><td class="n">10</td><td class="n">0</td></tr><tr><td>2304.15004</td><td>Are Emergent Abilities of Large Language Models a Mirage?</td><td class="n">3,094</td><td class="n">582</td><td class="n">785</td><td class="n">859</td><td class="n">8</td><td class="n">9</td></tr><tr><td>2305.04388</td><td>Language Models Don’t Always Say What They Think: Unfaithful</td><td class="n">5,586</td><td class="n">2,779</td><td class="n">15,084</td><td class="n">2,264</td><td class="n">7</td><td class="n">0</td></tr><tr><td>2305.14251</td><td>FActScore: Fine-grained Atomic Evaluation of Factual Precisi</td><td class="n">5,257</td><td class="n">1,161</td><td class="n">5,439</td><td class="n">2,490</td><td class="n">9</td><td class="n">1</td></tr><tr><td>2305.18290</td><td>Direct Preference Optimization: Your Language Model is Secre</td><td class="n">5,622</td><td class="n">312</td><td class="n">5,109</td><td class="n">2,280</td><td class="n">5</td><td class="n">11</td></tr><tr><td>2307.03172</td><td>Lost in the Middle: How Language Models Use Long Contexts</td><td class="n">5,033</td><td class="n">647</td><td class="n">1,499</td><td class="n">1,638</td><td class="n">12</td><td class="n">0</td></tr><tr><td>2307.09288</td><td>Llama 2: Open Foundation and Fine-Tuned Chat Models</td><td class="n">14,823</td><td class="n">3,354</td><td class="n">16,505</td><td class="n">5,472</td><td class="n">37</td><td class="n">5</td></tr><tr><td>2309.04269</td><td>From Sparse to Dense:GPT-4 Summarization with Chain of Densi</td><td class="n">2,025</td><td class="n">399</td><td class="n">217</td><td class="n">1,176</td><td class="n">7</td><td class="n">0</td></tr><tr><td>2310.13548</td><td>Towards Understanding Sycophancy in Language Models</td><td class="n">4,836</td><td class="n">1,186</td><td class="n">8,237</td><td class="n">1,610</td><td class="n">7</td><td class="n">1</td></tr><tr><td>2312.00752</td><td>Mamba: Linear-Time Sequence Modeling with Selective State Sp</td><td class="n">7,546</td><td class="n">1,406</td><td class="n">6,916</td><td class="n">3,715</td><td class="n">14</td><td class="n">5</td></tr><tr><td>2501.12948</td><td>DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via </td><td class="n">4,733</td><td class="n">495</td><td class="n">23,063</td><td class="n">4,205</td><td class="n">5</td><td class="n">8</td></tr><tr><td>2505.05410</td><td>Reasoning Models Don’t Always Say What They Think</td><td class="n">5,340</td><td class="n">670</td><td class="n">0</td><td class="n">3,011</td><td class="n">8</td><td class="n">3</td></tr></tbody>
+<caption><span class="tag m">実測</span> 2026年12月8日に arXiv の HTML 版を取得して数えた。本文は要旨・脚注を含む。15本は試読の候補、15本は Claude Code版の調査と同じ論文、2本は候補の確認用。</caption>
+</table></div></details>
+
+</main>
+<footer>個人用の試作（2026年12月8日）。宣伝・広告・課金はありません。検索エンジンには載せない指定（noindex）をしていますが、認証ではないため、URLを知っていれば誰でも見られます。既存のClaude Code版・Astra版とその公開先は変更していません。</footer>
+</body>
+</html>

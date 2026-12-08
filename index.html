@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>結論｜1000-ai-summery 統合版</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><div class="bar-inner"><span class="site">統合版</span><a href="index.html" aria-current="page">結論</a><a href="trial.html">試読</a><a href="numbers.html">数字</a><a href="method.html">方式</a><a href="notes.html">出典</a></div></div>
+<main>
+
+<p class="kicker">1000-ai-summery 統合版｜結論</p>
+<h1>全部は訳さない。1本は1枚のカードと三択で読み、問い1つを<span class="nw">3本で</span>更新する。</h1>
+<p class="lead">1000本の全訳は約2,300万字・約1,000時間（<span class="nw">1日30分で</span>約5.6年）。この方式は約120時間（同約8か月）で、各論文の問題・貢献・根拠・条件・限界は言える。<span class="tag s">推計</span></p>
+<h2 class="tight">選ぶ理由</h2>
+<ol class="reasons">
+<li><b>カード1枚は約3.1分。</b>三択込み。全訳1本なら約52分。</li>
+<li><b>短くても判断できる線を先に決めた。</b>条件と限界が無いカードは不合格。</li>
+<li><b>残る。</b>予想→三択→見立ての書き直し。思い出す練習は1週間後に効く。</li>
+</ol>
+<a class="cta" href="trial.html">今すぐ試す：「一歩ずつ考えて」でAIは賢くなる？<small>3本・約15分。速さを端末内で計り、時間を再計算</small></a>
+
+<h2>理由の裏付け（一つずつ）</h2>
+<ol>
+<li><b>時間。</b>arXiv の論文32本の語数を数え <span class="tag m">実測</span>、英語1語が日本語で約3.3字になることを2通りの訳で確かめた <span class="tag m">実測</span>。日本語の黙読の速さ（平均653字/分）<span class="tag e">外部研究</span> に、専門的な内容を学ぶときの遅さ（2/3）<span class="tag a">仮定</span> を掛けて計算した <span class="tag s">推計</span>。<a href="numbers.html">数字のページ</a></li>
+<li><b>判断できる線。</b>Claude Code版の試行では、一発で作った要約は事実の食い違いこそ少なかった（主張63件中1件）が、限定や範囲のずれが9件あり、負けた比較・仕組みの肝・指標の定義が抜けた <span class="tag m">実測</span>。そこでカードには5つの欄（問題・貢献・根拠・条件・限界）を必ず置き、数値には原典の表・節の場所を付ける。<a href="method.html#criteria">基準と退避先</a></li>
+<li><b>残る。</b>読み返すより、思い出す練習（テスト）をした方が、2日後・1週間後に多く残った（Roediger & Karpicke 2006）<span class="tag e">外部研究</span>。読む前に予想するだけでも、間違えた場合を含めて後の学習が良くなった（Richland ほか 2009）<span class="tag e">外部研究</span>。三択の直後に正解と解説を出すのは、誤った選択肢を覚えてしまう害を防ぐため（Roediger & Marsh 2005 ほか）<span class="tag e">外部研究</span>。<a href="method.html#present">見せ方の比較</a></li>
+</ol>
+
+<h2>数字の早見表（標準的な速さ）</h2>
+<div class="scroll"><table>
+<thead><tr><th></th><th>全訳を読む</th><th>この方式</th></tr></thead>
+<tbody><tr><th>1本</th><td>約2万字・約52分</td><td>約420字・約3.1分</td></tr><tr><th>一章（3本）</th><td>約6.6万字・約2.8時間</td><td>約3,100字・約15分</td></tr><tr><th>1000本</th><td>約2,300万字・約1,000時間</td><td>約120時間（精読50・標準250・軽い700）</td></tr></tbody>
+<caption><span class="tag s">推計</span> 全訳は本文・図表の説明・表の中身（付録と参考文献を除く）。全訳の時間は専門的な訳文で遅くなる場合、1.45倍まで増える。この方式の1本は、予想・三択・見立ての更新を含む。速さ別の内訳は<a href="numbers.html">数字</a>へ。</caption>
+</table></div>
+
+<h2>両版から何を引き継ぎ、何を変えたか</h2>
+<ul>
+<li><b>両版で同じだった結論：</b>1000本を同じ深さでは読まない。要約だけでは条件と限界が落ちる。三択で確かめる。原典にリンクし、図表は転載しない。</li>
+<li><b>Claude Code版から：</b>1本の型（欄）、作る手順、1本の時間に上限を置く考え方。</li>
+<li><b>Astra版から：</b>問いから読む。証拠の種類で「どこまで言えるか」を変える。7日後に確かめる。</li>
+<li><b>統合版で変えたこと：</b>単位を「1本」から「問い1つ×3本の章」にした。カードを約400字に縮め（スマホで1〜1.5画面）、詳しくは開いて読む。読む前に予想し、読後に見立てを書き直す。</li>
+</ul>
+<p class="box"><b>つまり：</b>「1000本を読む企画」ではなく、「いくつかの問いについての自分の見立てを、論文で更新し続ける企画」にする。1000本は、その更新に使う材料の上限である。</p>
+
+<h2>この先</h2>
+<ul>
+<li><a href="trial.html">試読（一章）</a>：予想 → カード → 三択 → 見立ての更新を3回。最後にあなたの速さで時間を計算し直す。</li>
+<li><a href="numbers.html">数字</a>：全訳の字数と範囲、読者別・方式別の時間（本文・図表・三択・考える時間の内訳）、1本・一章・1000本。</li>
+<li><a href="method.html">方式</a>：要約と見せ方の比較、短くても判断できる基準、短すぎるときの退避先、試読の三本の選び方。</li>
+<li><a href="notes.html">権利と出典</a>：著作権の確認、公開の方針、出典、検証の記録、限界。</li>
+</ul>
+
+</main>
+<footer>個人用の試作（2026年12月8日）。宣伝・広告・課金はありません。検索エンジンには載せない指定（noindex）をしていますが、認証ではないため、URLを知っていれば誰でも見られます。既存のClaude Code版・Astra版とその公開先は変更していません。</footer>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>権利と出典｜1000-ai-summery 統合版</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><div class="bar-inner"><span class="site">統合版</span><a href="index.html">結論</a><a href="trial.html">試読</a><a href="numbers.html">数字</a><a href="method.html">方式</a><a href="notes.html" aria-current="page">出典</a></div></div>
+<main>
+
+<p class="kicker">権利と出典</p>
+<h1>権利の確認、公開の方針、出典、検証</h1>
+
+<h2 id="rights">権利（著作権）</h2>
+<p class="small">法的な助言ではありません。迷う場合は専門家に相談してください。根拠は<a href="https://laws.e-gov.go.jp/law/345AC0000000048" target="_blank" rel="noopener noreferrer">著作権法（e-Gov）</a>と、文化庁「<a href="https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/pdf/93726501_01.pdf" target="_blank" rel="noopener noreferrer">著作権テキスト 令和4年度版</a>」（以下、テキスト）。</p>
+<ul>
+<li>論文は言語の著作物、図表は図形の著作物にあたりうる（第10条、テキスト p.6）。事実・データ・アイデアそのものは保護されない（テキスト p.5）。</li>
+<li>全訳を作るのは翻訳（第27条）。訳文は二次的著作物で、原作者も権利を持つ（第2条第1項第11号、第28条）。訳文をウェブに載せると公衆送信（第23条）にあたる。</li>
+<li>自分だけで読むための複製は私的使用（第30条第1項）にあたり、その場合は翻訳もできる（第47条の6第1項第1号）。この調査で全訳を「手元の比較基準」にとどめ、公開しないのはこのため。語数・字数の計測は、表現を味わう目的ではない利用（第30条の4、テキスト p.65）の考え方にも沿う。</li>
+<li>引用（第32条第1項）は、公表された著作物を、公正な慣行に合い、目的上正当な範囲で行う場合に限られる。テキスト（p.69）は、引用の必然性、引用部分の区別、主従関係、必要最小限などを挙げる。出所の明示が要る（第48条）。引用するときは翻訳もできる（第47条の6第1項第2号）が、翻案はできない。</li>
+<li>非営利・無料なら許される規定（第38条）は上演・演奏・上映・口述などが対象で、複製や公衆送信は含まれない（テキスト p.78）。「個人運用・非営利だから全訳や図表を公開してよい」とはならない。</li>
+<li>arXiv の論文は、論文ごとにライセンスが違う（arXiv への配布の許諾だけのもの、CC BY など）。訳文や図表を載せるなら、論文ごとのライセンスか許諾の確認が前提。</li>
+</ul>
+<p><b>このサイトの線：</b>載せるのは、独自の日本語の要約、計算、設計、原典へのリンクだけ。訳文、訳文の抜粋、図表は載せない。プロンプトの短い文（"Let's think step by step" など）は、説明に必要な範囲でかぎ括弧に入れ、出典を示した。</p>
+
+<h2 id="publish">公開の方針</h2>
+<ul>
+<li>検索エンジンに載せない指定（noindex）をしている。これは認証ではなく、URLを知っていれば誰でも見られる。</li>
+<li>載せないもの：個人情報、秘密、非公開の資料、生のログ、全訳、訳文の抜粋、図表。</li>
+<li>宣伝、外部への連絡、SNSへの投稿、広告、課金はしない。</li>
+<li>試読の記録（予想・答え・メモ・時間）は、読む人のブラウザの中（localStorage）にだけ保存する。ページは外部への通信を禁止する設定（Content-Security-Policy の connect-src 'none'）。</li>
+<li>既存の Claude Code版・Astra版と、その公開先は変更していない。</li>
+</ul>
+
+<h2 id="sources">出典</h2>
+<h3>試読の原典（arXiv の HTML 版で確認した版）</h3>
+<ul>
+<li>Wei ほか 2022「Chain-of-Thought Prompting Elicits Reasoning in Large Language Models」NeurIPS 2022。<a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">arXiv 2201.11903</a>（v6）</li>
+<li>Kojima ほか 2022「Large Language Models are Zero-Shot Reasoners」NeurIPS 2022。<a href="https://arxiv.org/abs/2205.11916" target="_blank" rel="noopener noreferrer">arXiv 2205.11916</a>（v4）</li>
+<li>Turpin ほか 2023「Language Models Don't Always Say What They Think」NeurIPS 2023。<a href="https://arxiv.org/abs/2305.04388" target="_blank" rel="noopener noreferrer">arXiv 2305.04388</a>（v2）</li>
+<li>Chen ほか 2025「Reasoning Models Don't Always Say What They Think」。<a href="https://arxiv.org/abs/2505.05410" target="_blank" rel="noopener noreferrer">arXiv 2505.05410</a>（v1）</li>
+</ul>
+<h3>読む速さ・時間</h3>
+<ul>
+<li>Kobayashi & Kawashima 2018「日本語文章の読み速度の個人差をもたらす眼球運動」映像情報メディア学会誌 72(10), J154–J159。<a href="https://doi.org/10.3169/itej.72.J154" target="_blank" rel="noopener noreferrer">doi:10.3169/itej.72.J154</a>（本文で確認）<span class="tag e">外部研究</span></li>
+<li>Carver 1997「Reading for one second, one minute, or one year from the perspective of rauding theory」Scientific Studies of Reading 1(1), 3–43。<a href="https://doi.org/10.1207/s1532799xssr0101_2" target="_blank" rel="noopener noreferrer">doi</a>（表の値を二次資料で確認）<span class="tag e">外部研究</span></li>
+<li>Rayner ほか 2016「So much to read, so little time」Psychological Science in the Public Interest 17(1), 4–34 <span class="tag e">外部研究</span></li>
+<li>Brysbaert 2019「How many words do we read per minute?」Journal of Memory and Language 109, 104047（英語の黙読、説明文で平均238語/分）<span class="tag e">外部研究</span></li>
+<li>Tenopir ほか 2015（2012年の米国5大学の教員調査。論文1本の読書は平均約32分）Learned Publishing（要旨と報道で確認）<span class="tag e">外部研究</span></li>
+<li>Kennette & McGuckin 2025（多肢選択1問の解答時間 平均約39秒）Teaching & Learning Inquiry 13。<a href="https://doi.org/10.20343/teachlearninqu.13.35" target="_blank" rel="noopener noreferrer">doi</a>（要約で確認）<span class="tag e">外部研究</span></li>
+<li>Clinton 2019「Reading from paper compared to screens」Journal of Research in Reading 42(2), 288–325（要旨で確認）<span class="tag e">外部研究</span></li>
+<li>Delgado ほか 2018「Don't throw away your printed books」Educational Research Review 25, 23–38（時間制限での差は二次資料で確認）<span class="tag e">外部研究</span></li>
+</ul>
+<h3>思い出す練習・予想</h3>
+<ul>
+<li>Roediger & Karpicke 2006「Test-Enhanced Learning」Psychological Science 17, 249–255／Richland, Kornell & Kao 2009「The pretesting effect」／Roediger & Marsh 2005／Butler & Roediger 2008（両版の調査で要旨を確認済みの文献を引き継いだ）<span class="tag e">外部研究</span></li>
+</ul>
+<h3>権利</h3>
+<ul>
+<li>著作権法（e-Gov 法令検索）と、文化庁「著作権テキスト 令和4年度版」（全文を確認）</li>
+</ul>
+
+<h2 id="verify">検証の記録</h2>
+<ul>
+<li><b>長さの実測：</b>arXiv の HTML 版32本を2026年12月8日に取得し、同じ規則で数えた。Claude Code版の調査（別の数え方）と重なる論文では、本文・付録の語数が約5%以内で一致した（数式の多い論文は、数式を数えない分だけ少ない）。</li>
+<li><b>比率の実測：</b>段落の抜き出し規則を先に決めてから、2通りのAI訳を別々に作らせて数えた。2つの訳の差は約1%。</li>
+<li><b>試読の原典照合：</b>カードの数値・条件・場所・三択の正解は、筆者が原典の表と本文で確かめた後、独立の確認者（別のAIエージェント）にも照合させた。結果と直した点は下に記す。</li>
+<li><b>三本の選定：</b>筆者の採点と独立の採点を比べた（<a href="method.html#chain">方式のページ</a>）。</li>
+<li><b>表示の確認：</b>スマホの幅（390・375・320px）で表示と操作を確認した。公開URLの到達と、公開物が手元の成果物と一致すること（SHA-256）を確認した。</li>
+</ul>
+<div id="verify-log"><h3>試読の原典照合（2026年12月8日）</h3>
+<p>独立の確認者（別のAIエージェント）に、3枚のカードと「その後」の1件を、arXiv の HTML 版（Wei v6、Kojima v4、Turpin v2、Chen v1）と照らさせた。筆者は指摘を原典で確かめ直してから直した。</p>
+<ul>
+<li><b>そのままで正しかったもの：</b>数値、著者の所属、版、リンク先（id）はすべて原典と一致した。</li>
+<li><b>誤り3件（直した）：</b>
+<ul>
+<li>Wei の対照実験の「点」は、途中の考えと同じ長さではなく、解くのに要る式の文字数に合わせたもの。</li>
+<li>Wei の三択の説明にあった「1つのモデル・1つの課題の結果」という注意書きは誤り。PaLM 540B や他の課題でも同じ傾向だった。</li>
+<li>Kojima の表4の16通りは言い換えではなく、考えを促す文9・逆を促す文4・関係ない文3。</li>
+</ul></li>
+<li><b>言い過ぎ・条件の抜け（直した）：</b>
+<ul>
+<li>見出しと一行が、特定のデータ・モデルの結果を一般化していた（Wei は GSM8K、Kojima は MultiArith、Turpin は最大の下がり幅）。</li>
+<li>Kojima の比較相手は「途中の考えつきの例」8問（ふつうの例8問には勝っている）。</li>
+<li>Turpin の答え合わせが、論文自身の限界（食い違いは見つけられるが、忠実さは示せない）と矛盾していた。</li>
+<li>Turpin の13課題は、主観などが絡むものを選んでいた。</li>
+<li>Chen の値は、著者が上限とみている。</li>
+</ul></li>
+<li><b>原文に近い言い回し6か所（直した）：</b>自分の言葉と表の数値で書き直した。訳文の引用は無い。英語のまま示すのは、実験で使われた短い指示文だけ。</li>
+</ul>
+<p class="small">残る注意：照合者もAIで、人ではない。3本はいずれも2022〜2023年のモデルでの結果。</p>
+</div>
+
+<h2 id="limits">限界</h2>
+<ul>
+<li>長さの標本は有名な論文32本（2015〜2025年）に偏る。古典の論文は短いことが多く、1000本の平均は下がる可能性がある。</li>
+<li>比率は同じAIによる2通りの訳で測った。人の訳では短くなる可能性がある。英字を1字として数えた（約17%）。</li>
+<li>日本語の読む速さは、易しい小説での研究値に、英語の研究から借りた係数（2/3）を掛けた。日本語の専門的な文章の読む速さの研究は見つけられていない。</li>
+<li>図表・予想・更新の時間は仮定。試読で本人の値を測れるようにした。</li>
+<li>テスト効果の研究は、主に学生と教材での結果で、論文の読書でどれだけ効くかは未確認。7日後の3問で本人が確かめられる。</li>
+<li>採点と照合の確認者はAIエージェントで、人ではない。</li>
+</ul>
+
+</main>
+<footer>個人用の試作（2026年12月8日）。宣伝・広告・課金はありません。検索エンジンには載せない指定（noindex）をしていますが、認証ではないため、URLを知っていれば誰でも見られます。既存のClaude Code版・Astra版とその公開先は変更していません。</footer>
+</body>
+</html>
